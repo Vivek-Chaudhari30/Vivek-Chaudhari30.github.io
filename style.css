@@ -1,0 +1,115 @@
+/* Minimal, text-first portfolio. One column, serif, links do the work. */
+
+:root {
+  --bg: #ffffff;
+  --ink: #111111;
+  --ink-2: #424242;
+  --muted: #7a7a7a;
+  --line: #e8e8e8;
+  --link: #3f63d8;
+  --link-hover: #1f3fae;
+  --tag: #f3f3f1;
+  --ok: #1f8a5b;
+  color-scheme: light dark;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #121212;
+    --ink: #ececea;
+    --ink-2: #c9c9c6;
+    --muted: #8f8f8b;
+    --line: #2a2a2a;
+    --link: #8ea6ff;
+    --link-hover: #b7c6ff;
+    --tag: #1d1d1d;
+    --ok: #4cc38a;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #121212;
+  --ink: #ececea;
+  --ink-2: #c9c9c6;
+  --muted: #8f8f8b;
+  --line: #2a2a2a;
+  --link: #8ea6ff;
+  --link-hover: #b7c6ff;
+  --tag: #1d1d1d;
+  --ok: #4cc38a;
+  color-scheme: dark;
+}
+:root[data-theme="light"] { color-scheme: light; }
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 400 17px/1.6 "Lora", Georgia, "Times New Roman", serif;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: var(--link); text-decoration: none; }
+a:hover { color: var(--link-hover); text-decoration: underline; text-underline-offset: 3px; }
+:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; border-radius: 3px; }
+h1, h2, h3 { font-weight: 400; line-height: 1.25; }
+img { max-width: 100%; display: block; }
+
+.wrapper { max-width: 800px; margin: 0 auto; padding: 0 20px; }
+
+/* Header */
+.site-header { border-top: 4px solid var(--ink); border-bottom: 1px solid var(--line); }
+.site-header .wrapper { display: flex; align-items: center; justify-content: space-between; gap: 8px 20px; flex-wrap: wrap; min-height: 62px; padding-block: 10px; }
+.site-title { font-size: 26px; color: var(--ink-2); letter-spacing: -0.01em; }
+.site-title:hover { color: var(--ink); text-decoration: none; }
+.site-nav { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 18px; font-size: 15px; }
+.site-nav a { color: var(--ink); }
+.site-nav a[aria-current="page"] { color: var(--link); }
+.theme-toggle {
+  font: inherit; font-size: 14px; color: var(--muted); background: none; cursor: pointer;
+  border: 1px solid var(--line); border-radius: 999px; padding: 2px 10px;
+}
+.theme-toggle:hover { color: var(--ink); border-color: var(--muted); }
+
+/* Content */
+main { padding: 40px 0 56px; }
+.bio p { margin: 0 0 16px; }
+.portrait {
+  float: right; width: 230px; height: 230px; border-radius: 50%; object-fit: cover;
+  margin: 4px 0 20px 32px; shape-outside: circle(50%);
+}
+.page-title { font-size: 30px; margin: 0 0 6px; }
+.lede { color: var(--ink-2); margin: 0 0 28px; }
+h2.section { font-size: 22px; margin: 44px 0 4px; padding-bottom: 6px; border-bottom: 1px solid var(--line); }
+h2.section:first-of-type { margin-top: 8px; }
+
+/* Date lists (projects, experience, open source) */
+.post-list { list-style: none; margin: 0; padding: 0; }
+.post-list li { padding: 16px 0; }
+.post-list li + li { border-top: 1px solid var(--line); }
+.post-meta { display: block; font-size: 13.5px; color: var(--muted); }
+.post-link { font-size: 21px; line-height: 1.35; }
+.post-list p { margin: 6px 0 0; color: var(--ink-2); font-size: 16px; }
+.post-list ul { margin: 8px 0 0; padding-left: 20px; color: var(--ink-2); font-size: 16px; }
+.post-list ul li { padding: 2px 0; border: 0; }
+.tag {
+  display: inline-block; font-size: 12.5px; color: var(--ink-2); background: var(--tag);
+  border-radius: 4px; padding: 0 7px; margin-left: 6px; vertical-align: 2px;
+}
+.tag.merged { color: var(--link); }
+.tag.review { color: var(--ok); }
+
+/* Footer */
+.site-footer { border-top: 1px solid var(--line); padding: 28px 0 40px; font-size: 15px; color: var(--ink-2); }
+.footer-cols { display: grid; grid-template-columns: 1fr 1fr 2fr; gap: 20px; }
+.footer-cols ul { list-style: none; margin: 0; padding: 0; }
+.footer-cols p { margin: 0 0 10px; }
+.footer-name { font-size: 18px; color: var(--ink); margin: 0 0 14px; }
+
+@media (max-width: 640px) {
+  body { font-size: 16.5px; }
+  .portrait { float: none; width: 170px; height: 170px; margin: 0 auto 24px; }
+  .site-title { font-size: 23px; }
+  .footer-cols { grid-template-columns: 1fr 1fr; }
+  .footer-cols > :last-child { grid-column: 1 / -1; }
+  .post-link { font-size: 19px; }
+}

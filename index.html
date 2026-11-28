@@ -1,497 +1,73 @@
 <!doctype html>
-<html lang="en" class="no-js">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <script>try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}</script>
-  <title>Vivek Chaudhari · AI Software Engineer</title>
-  <meta name="description" content="Vivek Chaudhari is a software engineer building AI systems, from LLM inference and RL post-training to agent infrastructure shipped to enterprise customers.">
+  <title>Vivek Chaudhari</title>
+  <meta name="description" content="Vivek Chaudhari is a software engineer building AI systems, from inference to product. M.S. CS at Northeastern, founder of Quantum AI Solutions.">
   <meta name="author" content="Vivek Chaudhari">
-  <link rel="canonical" href="https://vivek-chaudhari30.github.io/">
-  <meta name="theme-color" content="#f5f4f0" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#0d0d0f" media="(prefers-color-scheme: dark)">
-  <meta property="og:type" content="website">
-  <meta property="og:site_name" content="Vivek Chaudhari">
-  <meta property="og:title" content="Vivek Chaudhari · AI Software Engineer">
-  <meta property="og:description" content="Software engineer building AI systems, from inference to product. Inference performance, RL post-training, and agent infrastructure.">
-  <meta property="og:url" content="https://vivek-chaudhari30.github.io/">
+  <meta property="og:title" content="Vivek Chaudhari">
+  <meta property="og:description" content="Vivek Chaudhari is a software engineer building AI systems, from inference to product. M.S. CS at Northeastern, founder of Quantum AI Solutions.">
   <meta property="og:image" content="https://vivek-chaudhari30.github.io/images/og.png">
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Vivek Chaudhari, software engineer building AI systems, from inference to product.">
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Vivek Chaudhari · AI Software Engineer">
-  <meta name="twitter:description" content="Software engineer building AI systems, from inference to product.">
-  <meta name="twitter:image" content="https://vivek-chaudhari30.github.io/images/og.png">
   <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300..600&family=Geist+Mono:wght@400;500&display=swap">
-  <link rel="stylesheet" href="assets/css/site.css">
-  <script src="assets/js/site.js" defer></script>
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "Person",
-    "name": "Vivek Chaudhari",
-    "jobTitle": "AI Software Engineer",
-    "url": "https://vivek-chaudhari30.github.io/",
-    "email": "mailto:vivek.cs.study@gmail.com",
-    "sameAs": ["https://github.com/Vivek-Chaudhari30", "https://www.linkedin.com/in/vivek-kirankumar-chaudhari/", "https://x.com/Chaudhar1Vivek"],
-    "alumniOf": ["DA-IICT", "Northeastern University"]
-  }
-  </script>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;1,400&display=swap">
+  <link rel="stylesheet" href="style.css">
+  <script src="theme.js" defer></script>
 </head>
 <body>
-  <a class="skip" href="#main">Skip to content</a>
-
   <header class="site-header">
-    <nav class="nav wrap" aria-label="Main">
-      <a class="brand" href="index.html" aria-label="Vivek Chaudhari, home">
-        <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8"/><path class="fg" d="M6.5 10 11.2 22.2 15.9 10" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path class="fg" d="M25.6 11.8a6 6 0 1 0 0 8.4" fill="none" stroke-width="2.4" stroke-linecap="round"/><circle cx="25.6" cy="16" r="1.5" fill="#6f8bff"/></svg>
-        <span>Vivek Chaudhari</span>
-      </a>
-      <button class="theme-toggle" type="button" aria-label="Switch to dark mode"><svg class="icon-moon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg><svg class="icon-sun" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.7"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></button>
-      <button class="menu-button" type="button" aria-label="Open menu" aria-controls="nav-links" aria-expanded="false"><span></span><span></span><span></span></button>
-      <div class="nav-links" id="nav-links">
-        <a href="html/work.html">Work</a>
-        <a href="html/skills.html">Skills</a>
-        <a href="html/about.html">About</a>
-        <a href="https://github.com/Vivek-Chaudhari30" rel="noopener">GitHub</a>
-        <a class="nav-cta" href="html/contact.html">Contact</a>
-      </div>
-    </nav>
+    <div class="wrapper">
+      <a class="site-title" href="index.html">Vivek Chaudhari</a>
+      <nav class="site-nav" aria-label="Main">
+        <a href="index.html" aria-current="page">About</a>
+        <a href="projects.html">Projects</a>
+        <a href="experience.html">Experience</a>
+        <a href="open-source.html">Open source</a>
+        <a href="https://drive.google.com/file/d/1iyHjNIlwNmhAfoFey6BszGlsNfRY1gGX/view?usp=sharing" rel="noopener">Resume</a>
+        <button class="theme-toggle" type="button">Dark</button>
+      </nav>
+    </div>
   </header>
 
-  <main id="main">
-    <!-- Hero + profile card -->
-    <section class="hero" aria-labelledby="hero-title">
-      <div class="wrap hero-grid">
-        <div class="hero-copy">
-          <p class="eyebrow"><span class="dot" aria-hidden="true"></span>Vivek Chaudhari · Boston</p>
-          <h1 id="hero-title">Software engineer building AI systems, <em>from inference to product.</em></h1>
-          <p class="lede">Most recently forward deployed on the founding team at Context Labs, taking enterprise AI from the first discovery call to production: context engineering, retrieval, and the agent infrastructure customers actually run.</p>
-          <div class="actions">
-            <a class="btn btn-primary" href="https://drive.google.com/file/d/1iyHjNIlwNmhAfoFey6BszGlsNfRY1gGX/view?usp=sharing">View resume <span class="arr" aria-hidden="true">↗</span></a>
-            <a class="btn" href="#demos">See the systems I built</a>
-          </div>
-        </div>
-
-        <aside class="window" aria-label="Profile">
-          <div class="window-bar">
-            <span class="window-dots" aria-hidden="true"><i></i><i></i><i></i></span>
-            <span class="title">vivek / profile</span>
-            <a href="html/about.html">About ↗</a>
-          </div>
-          <div class="profile">
-            <div class="profile-top">
-              <div class="avatar">
-                <span aria-hidden="true">VC</span>
-                <img src="images/vivek-face.jpg" alt="Portrait of Vivek Chaudhari" width="76" height="76">
-              </div>
-              <div>
-                <h2>Vivek Chaudhari</h2>
-                <p class="role">AI Software Engineer</p>
-              </div>
-            </div>
-            <div class="profile-links">
-              <a class="chip-link" href="https://github.com/Vivek-Chaudhari30" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>
-              <a class="chip-link" href="https://www.linkedin.com/in/vivek-kirankumar-chaudhari/" rel="noopener">LinkedIn <span aria-hidden="true">↗</span></a>
-              <a class="chip-link" href="https://x.com/Chaudhar1Vivek" rel="noopener">X <span aria-hidden="true">↗</span></a>
-              <a class="chip-link" href="mailto:vivek.cs.study@gmail.com">Email <span aria-hidden="true">↗</span></a>
-            </div>
-            <dl class="facts">
-              <div><dt>Now</dt><dd>M.S. Computer Science, Northeastern University (Khoury College)</dd></div>
-              <div><dt>Recent</dt><dd>Software Engineer (Forward Deployed), founding team at Context Labs</dd></div>
-              <div><dt>Founder</dt><dd>Quantum AI Solutions, the company behind Blastr AI</dd></div>
-              <div><dt>Focus</dt><dd>LLM post-training and RL, inference, AI agents, voice AI</dd></div>
-              <div><dt>Seeking</dt><dd>Summer 2027 internships in ML / LLM engineering, Bay Area or remote</dd></div>
-            </dl>
-          </div>
-          <div class="window-status">
-            <span>post-training · inference · agents</span>
-            <a href="html/contact.html">Get in touch ↗</a>
-          </div>
-        </aside>
-      </div>
-    </section>
-
-    <!-- Experience -->
-    <section class="section" id="experience" aria-labelledby="exp-title">
-      <div class="wrap">
-        <header class="section-head reveal">
-          <div>
-            <span class="eyebrow">Experience</span>
-            <h2 id="exp-title">Where I've shipped.</h2>
-            <p>Three teams, one pattern: get close to the problem, build the system, and measure what changed.</p>
-          </div>
-          <a class="link" href="html/work.html">Full work history <span aria-hidden="true">↗</span></a>
-        </header>
-        <ol class="timeline">
-          <li class="tl-item current reveal">
-            <a class="tl-card" href="html/work.html#context-labs">
-              <div class="tl-meta"><span>Feb 2026 – Aug 2026</span><span>San Francisco (Remote)</span></div>
-              <div class="tl-main">
-                <h3>Context Labs <span class="arr" aria-hidden="true">↗</span></h3>
-                <p class="role">Software Engineer (Forward Deployed), Founding Team</p>
-                <p class="sum">Pre-seed enterprise AI platform ("Company Brain"). Took 15+ enterprise customers from proof of concept to production in under 6 weeks, and owned the context-engineering layer behind it.</p>
-              </div>
-              <div class="tl-metric"><strong>50%+</strong><span>lower token and inference cost from a 3-tier retrieval stack</span></div>
-            </a>
-          </li>
-          <li class="tl-item reveal">
-            <a class="tl-card" href="html/work.html#avenues-ai">
-              <div class="tl-meta"><span>May 2025 – Aug 2025</span><span>GIFT City, India</span></div>
-              <div class="tl-main">
-                <h3>Avenues AI <span class="arr" aria-hidden="true">↗</span></h3>
-                <p class="role">Software Engineer, AI · Phronetic AI Division</p>
-                <p class="sum">Publicly listed fintech enabling digital transactions globally. Led the fraud-detection workstream end to end and set the division's reference RAG architecture.</p>
-              </div>
-              <div class="tl-metric"><strong>270K–300K</strong><span>transactions per day under real-time anomaly detection</span></div>
-            </a>
-          </li>
-          <li class="tl-item reveal">
-            <a class="tl-card" href="html/work.html#toya">
-              <div class="tl-meta"><span>2024</span><span>Ahmedabad, India</span></div>
-              <div class="tl-main">
-                <h3>Toya Agrisolutions <span class="arr" aria-hidden="true">↗</span></h3>
-                <p class="role">Full-Stack Software Engineer, Founding Build</p>
-                <p class="sum">Two-sided marketplace for farm machinery rental. Sole engineer and architect, from field discovery to a deployed prototype.</p>
-              </div>
-              <div class="tl-metric"><strong>Sole engineer</strong><span>React Native, NestJS, PostgreSQL + PostGIS, Razorpay</span></div>
-            </a>
-          </li>
-        </ol>
-      </div>
-    </section>
-
-    <!-- Impact metrics -->
-    <section class="band section" aria-labelledby="impact-title">
-      <div class="wrap">
-        <div class="band-head reveal">
-          <div>
-            <span class="eyebrow">Impact</span>
-            <h2 id="impact-title" style="margin-top:16px">Measured in production and on the benchmark.</h2>
-          </div>
-        </div>
-        <ul class="metrics reveal">
-          <li><strong>15+</strong><span>enterprise customers taken to production</span><small>Context Labs</small></li>
-          <li><strong>50%+</strong><span>lower token and inference cost</span><small>Context Labs</small></li>
-          <li><strong>42.8% → 47.2%</strong><span>GSM8K pass@1 on the full 1,319-problem test set after GRPO</span><small>GRPO-Zero</small></li>
-          <li><strong>44 / 44</strong><span>golden cases matching HuggingFace token for token on a Tesla T4</span><small>PagedServe</small></li>
-          <li><strong>15,000+</strong><span>production voice-call minutes for paying clients</span><small>Blastr AI</small></li>
-          <li><strong>270K–300K</strong><span>transactions per day monitored for fraud</span><small>Avenues AI</small></li>
-        </ul>
-      </div>
-    </section>
-
-    <!-- Skills -->
-    <section class="section" id="skills" aria-labelledby="skills-title">
-      <div class="wrap skills-layout">
-        <div class="skills-intro reveal">
-          <span class="eyebrow">Technical skills</span>
-          <h2 id="skills-title" style="font-size:clamp(32px,4.4vw,52px);margin:16px 0 28px">The tools I build with.</h2>
-          <p><strong>I work where AI capability meets real systems.</strong> Schedulers and KV caches on one end; permission-aware context and customer workflows on the other.</p>
-          <p><strong>The stack follows the problem.</strong> Python and PyTorch for models and training, C++ when the hot path needs it, TypeScript for product surfaces, and Postgres underneath most of it.</p>
-          <p style="margin-top:28px"><a class="link" href="html/skills.html">All skills <span aria-hidden="true">↗</span></a></p>
-        </div>
-        <div class="reveal">
-          <ul class="skill-grid" aria-label="Languages, frameworks, and platforms">
-            <li class="skill" tabindex="0"><i style="--icon:url(/assets/icons/python.svg)" aria-hidden="true"></i>Python</li>
-            <li class="skill" tabindex="0"><i style="--icon:url(/assets/icons/cplusplus.svg)" aria-hidden="true"></i>C++</li>
-            <li class="skill" tabindex="0"><i class="glyph" aria-hidden="true">CU</i>CUDA</li>
-            <li class="skill" tabindex="0"><i style="--icon:url(/assets/icons/typescript.svg)" aria-hidden="true"></i>TypeScript</li>
-            <li class="skill" tabindex="0"><i class="glyph" aria-hidden="true">Sw</i>Swift</li>
-            <li class="skill" tabindex="0"><i style="--icon:url(/assets/icons/javascript.svg)" aria-hidden="true"></i>JavaScript</li>
-            <li class="skill" tabindex="0"><i style="--icon:url(/assets/icons/pytorch.svg)" aria-hidden="true"></i>PyTorch</li>
-            <li class="skill" tabindex="0"><i style="--icon:url(/assets/icons/huggingface.svg)" aria-hidden="true"></i>Hugging Face</li>
-            <li class="skill" tabindex="0"><i style="--icon:url(/assets/icons/modelcontextprotocol.svg)" aria-hidden="true"></i>MCP</li>
-            <li class="skill" tabindex="0"><i class="glyph" aria-hidden="true">LG</i>LangGraph</li>
-            <li class="skill" tabindex="0"><i style="--icon:url(/assets/icons/fastapi.svg)" aria-hidden="true"></i>FastAPI</li>
-            <li class="skill" tabindex="0"><i style="--icon:url(/assets/icons/nodedotjs.svg)" aria-hidden="true"></i>Node.js</li>
-            <li class="skill" tabindex="0"><i style="--icon:url(/assets/icons/nestjs.svg)" aria-hidden="true"></i>NestJS</li>
-            <li class="skill" tabindex="0"><i style="--icon:url(/assets/icons/react.svg)" aria-hidden="true"></i>React</li>
-            <li class="skill" tabindex="0"><i style="--icon:url(/assets/icons/nextdotjs.svg)" aria-hidden="true"></i>Next.js</li>
-            <li class="skill" tabindex="0"><i style="--icon:url(/assets/icons/expo.svg)" aria-hidden="true"></i>Expo</li>
-            <li class="skill" tabindex="0"><i style="--icon:url(/assets/icons/postgresql.svg)" aria-hidden="true"></i>PostgreSQL</li>
-            <li class="skill" tabindex="0"><i style="--icon:url(/assets/icons/mongodb.svg)" aria-hidden="true"></i>MongoDB</li>
-            <li class="skill" tabindex="0"><i style="--icon:url(/assets/icons/redis.svg)" aria-hidden="true"></i>Redis</li>
-            <li class="skill" tabindex="0"><i style="--icon:url(/assets/icons/amazonwebservices.svg)" aria-hidden="true"></i>AWS</li>
-            <li class="skill" tabindex="0"><i style="--icon:url(/assets/icons/vercel.svg)" aria-hidden="true"></i>Vercel</li>
-            <li class="skill" tabindex="0"><i style="--icon:url(/assets/icons/docker.svg)" aria-hidden="true"></i>Docker</li>
-            <li class="skill" tabindex="0"><i style="--icon:url(/assets/icons/git.svg)" aria-hidden="true"></i>Git</li>
-            <li class="skill" tabindex="0"><i style="--icon:url(/assets/icons/githubactions.svg)" aria-hidden="true"></i>GitHub Actions</li>
-            <li class="skill" tabindex="0"><i style="--icon:url(/assets/icons/linux.svg)" aria-hidden="true"></i>Linux</li>
-            <li class="skill" tabindex="0"><i style="--icon:url(/assets/icons/gnubash.svg)" aria-hidden="true"></i>Bash</li>
-            <li class="skill" tabindex="0"><i class="glyph" aria-hidden="true">SQL</i>SQL</li>
-            <li class="skill" tabindex="0"><i class="glyph" aria-hidden="true">vL</i>vLLM</li>
-          </ul>
-          <ul class="tags" aria-label="AI and systems techniques">
-            <li class="tag">RAG / GraphRAG</li><li class="tag">LoRA / PEFT</li><li class="tag">GRPO / RLHF</li><li class="tag">TRL</li>
-            <li class="tag">KV-cache optimization</li><li class="tag">Multi-agent systems</li><li class="tag">Voice AI</li><li class="tag">LLM-as-a-Judge</li>
-            <li class="tag">Eval harnesses</li><li class="tag">Pub/Sub</li><li class="tag">Webhooks</li><li class="tag">Vector databases</li>
-            <li class="tag">PostGIS</li><li class="tag">CI/CD</li><li class="tag">Observability</li>
-            <li class="tag">RLVR</li><li class="tag">Paged attention</li><li class="tag">Robot learning (LeRobot)</li><li class="tag">Supabase</li>
-          </ul>
-        </div>
-      </div>
-    </section>
-
-    <!-- Interactive demos -->
-    <section class="section" id="demos" aria-labelledby="demos-title">
-      <div class="wrap">
-        <header class="section-head reveal">
-          <div>
-            <span class="eyebrow">Selected systems</span>
-            <h2 id="demos-title">Three systems I built, one step at a time.</h2>
-            <p>Each demo walks through the core mechanism, then shows what I measured. Use Next to advance, Replay to start over, or pick any step.</p>
-          </div>
-          <a class="link" href="html/work.html#projects">Project write-ups <span aria-hidden="true">↗</span></a>
-        </header>
-
-        <div class="demos">
-          <article class="demo reveal" id="demo-pagedserve" data-demo="pagedserve" aria-labelledby="ps-title">
-            <div class="demo-head">
-              <div>
-                <span class="kicker">01 · LLM inference</span>
-                <h3 id="ps-title">PagedServe</h3>
-                <p>An LLM inference server built from scratch: a paged KV cache, continuous batching, prefix caching, and a custom CUDA paged-attention kernel behind an OpenAI-compatible API.</p>
-                <p class="stack">Python · PyTorch · CUDA · C++17 / pybind11 · FastAPI</p>
-              </div>
-              <a class="link" href="https://github.com/Vivek-Chaudhari30/Paged_Serve" rel="noopener">Explore the code <span aria-hidden="true">↗</span></a>
-            </div>
-            <div class="demo-body">
-              <ol class="demo-steps" aria-label="PagedServe steps"></ol>
-              <div class="demo-stage">
-                <div class="demo-end">
-                  <span class="eyebrow">Verified on a Tesla T4</span>
-                  <h4>Token-for-token correct, and far less KV memory wasted.</h4>
-                  <div class="end-stats">
-                    <div><strong>44 / 44</strong><span>golden cases match HuggingFace greedy output token for token</span></div>
-                    <div><strong>Identical</strong><span>logits, bit for bit, from the paged and contiguous backends</span></div>
-                    <div><strong>87.8%</strong><span>KV slot utilization at 96 generated tokens, vs 8.6% contiguous</span></div>
-                  </div>
-                  <div class="end-actions">
-                    <button type="button" class="btn" data-demo-replay>Replay</button>
-                    <a class="btn" href="html/work.html#pagedserve">How it was verified ↗</a>
-                  </div>
-                </div>
-              </div>
-            </div>
-            <div class="demo-controls"></div>
-          </article>
-
-          <article class="demo reveal" id="demo-grpo" data-demo="grpo" aria-labelledby="gr-title">
-            <div class="demo-head">
-              <div>
-                <span class="kicker">02 · RL post-training</span>
-                <h3 id="gr-title">GRPO-Zero</h3>
-                <p>GRPO written by hand to post-train Qwen2.5-0.5B-Instruct on GSM8K against a verifiable reward: group-relative advantages, a clipped objective, and a KL penalty to a frozen reference. No reward model, no critic, no library trainer.</p>
-                <p class="stack">Python · PyTorch · TRL · Hugging Face · LoRA</p>
-              </div>
-              <a class="link" href="https://github.com/Vivek-Chaudhari30/GRPO-Zero" rel="noopener">Explore the code <span aria-hidden="true">↗</span></a>
-            </div>
-            <div class="demo-body">
-              <ol class="demo-steps" aria-label="GRPO-Zero steps"></ol>
-              <div class="demo-stage">
-                <div class="demo-end">
-                  <span class="eyebrow">Verified result</span>
-                  <h4>GSM8K pass@1 on Qwen2.5-0.5B-Instruct, before and after 200 GRPO steps.</h4>
-                  <div class="end-stats">
-                    <div><strong>42.76%</strong><span>baseline greedy pass@1 (564 / 1,319)</span></div>
-                    <div><strong>47.16%</strong><span>after GRPO with LoRA (622 / 1,319), +4.4 points</span></div>
-                    <div><strong>p ≈ 0.0005</strong><span>exact McNemar: 163 problems fixed, 105 broken</span></div>
-                  </div>
-                  <div class="end-actions">
-                    <button type="button" class="btn" data-demo-replay>Replay</button>
-                    <a class="btn" href="html/work.html#grpo-zero">Training details ↗</a>
-                  </div>
-                </div>
-              </div>
-            </div>
-            <div class="demo-controls"></div>
-          </article>
-
-          <article class="demo reveal" id="demo-blastr" data-demo="blastr" aria-labelledby="bl-title">
-            <div class="demo-head">
-              <div>
-                <span class="kicker">03 · Agents in production</span>
-                <h3 id="bl-title">Blastr AI</h3>
-                <p>An autonomous go-to-market platform that runs the outbound funnel end to end: sequences, AI voice calls, live qualification, meeting booking, and CRM sync.</p>
-                <p class="stack">Python · Node.js · LLM agents · Voice AI · Redis</p>
-              </div>
-              <a class="link" href="https://www.blastrai.com" rel="noopener">Visit blastrai.com <span aria-hidden="true">↗</span></a>
-            </div>
-            <div class="demo-body">
-              <ol class="demo-steps" aria-label="Blastr AI steps"></ol>
-              <div class="demo-stage">
-                <div class="demo-end">
-                  <span class="eyebrow">In production</span>
-                  <h4>Revenue-generating, with paying enterprise clients and no human rep in the loop.</h4>
-                  <div class="end-stats">
-                    <div><strong>15,000+</strong><span>minutes of production voice calls</span></div>
-                    <div><strong>30–40%</strong><span>conversion uplift over WhatsApp</span></div>
-                    <div><strong>3</strong><span>languages: English, Hindi, Gujarati, with mid-call switching</span></div>
-                  </div>
-                  <div class="end-actions">
-                    <button type="button" class="btn" data-demo-replay>Replay</button>
-                    <a class="btn" href="html/work.html#blastr-ai">Architecture ↗</a>
-                  </div>
-                </div>
-              </div>
-            </div>
-            <div class="demo-controls"></div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- Results -->
-    <section class="section" aria-labelledby="results-title" style="padding-top:0;border-top:0">
-      <div class="wrap">
-        <article class="results reveal">
-          <div class="intro">
-            <span class="eyebrow">Production impact</span>
-            <h2 id="results-title">Built, shipped, and measured.</h2>
-            <p>Before and after, from enterprise AI, fintech, inference, and post-training work.</p>
-            <a class="btn" href="html/work.html">View experience <span class="arr" aria-hidden="true">↗</span></a>
-          </div>
-          <ul>
-            <li><strong>1.01 → 0.72</strong><p>Recalibrated an unreachable auto-promote threshold against the observed 0.70–0.85 score distribution, turning a zero-yield classifier into the pipeline's primary task source.<small>Context Labs</small></p></li>
-            <li><strong>+40% precision</strong><p>Retrieval precision from a 3-tier Progressive Context Loading stack, with token and inference cost down 50%+.<small>Context Labs</small></p></li>
-            <li><strong>8.6% → 87.8%</strong><p>KV slot utilization at 96 generated tokens, contiguous vs paged. The only waste left is the tail of the last block.<small>PagedServe</small></p></li>
-            <li><strong>+4.4 pts</strong><p>GSM8K pass@1 from hand-written GRPO on one RTX A6000, with KL to the base held near 0.025.<small>GRPO-Zero</small></p></li>
-            <li><strong>−33% manual review</strong><p>Multi-agent automation across BFSI workflows, with human sign-off kept on high-risk actions.<small>Avenues AI</small></p></li>
-            <li><strong>~8 hrs / week</strong><p>Saved per operator by turning 12+ sources into permission-aware context for task execution.<small>Context Labs</small></p></li>
-          </ul>
-        </article>
-      </div>
-    </section>
-
-    <!-- GitHub: open source + recent builds -->
-    <section class="section" id="github" aria-labelledby="gh-title">
-      <div class="wrap">
-        <header class="section-head reveal">
-          <div>
-            <span class="eyebrow">On GitHub</span>
-            <h2 id="gh-title">Open source, and what I'm building now.</h2>
-            <p>Fixes sent to projects other people depend on, and research code where every number has to trace back to a committed run.</p>
-          </div>
-          <a class="link" href="https://github.com/Vivek-Chaudhari30" rel="noopener">github.com/Vivek-Chaudhari30 <span aria-hidden="true">↗</span></a>
-        </header>
-        <ul class="gh-stats reveal" aria-label="GitHub at a glance">
-          <li><strong>57</strong><span>public repositories</span></li>
-          <li><strong>3</strong><span>pull requests merged into open-source projects</span></li>
-          <li><strong>4</strong><span>more in review at LeRobot, qm, and claude-seo</span></li>
-          <li><strong>78k+</strong><span>combined stars on the projects I've sent fixes to</span></li>
-        </ul>
-
-        <h3 class="gh-sub reveal">Open-source pull requests <small>as of Nov 2026</small></h3>
-        <ul class="pr-list reveal">
-          <li><a href="https://github.com/yc-software/qm/pull/4057" rel="noopener"><span class="pr-repo">yc-software/qm <em>15.9k ★</em></span><span class="pr-title">Stop a 500 when a team change names one person as both member and admin<small>#4057 · Nov 28, 2026</small></span><span class="pr-state open">In review</span></a></li>
-          <li><a href="https://github.com/AgriciDaniel/claude-seo/pull/526" rel="noopener"><span class="pr-repo">AgriciDaniel/claude-seo <em>33k ★</em></span><span class="pr-title">Compute the SEO Health Score in a script, not by the model<small>#526 · Nov 23, 2026</small></span><span class="pr-state open">In review</span></a></li>
-          <li><a href="https://github.com/AgriciDaniel/claude-seo/pull/525" rel="noopener"><span class="pr-repo">AgriciDaniel/claude-seo <em>33k ★</em></span><span class="pr-title">Report exact and near-duplicate images<small>#525 · Nov 23, 2026</small></span><span class="pr-state open">In review</span></a></li>
-          <li><a href="https://github.com/huggingface/lerobot/pull/5413" rel="noopener"><span class="pr-repo">huggingface/lerobot <em>29.1k ★</em></span><span class="pr-title">Store uint8 video frames as float in [0, 1] in the offline RL replay buffer<small>#5413 · Nov 18, 2026</small></span><span class="pr-state open">In review</span></a></li>
-          <li><a href="https://github.com/AgriciDaniel/claude-seo/pull/457" rel="noopener"><span class="pr-repo">AgriciDaniel/claude-seo <em>33k ★</em></span><span class="pr-title">PDF reports on macOS, clearer errors, canonical loop detection<small>#457 · Nov 15, 2026</small></span><span class="pr-state merged">Merged</span></a></li>
-          <li><a href="https://github.com/nuphos/nuphos/pull/2029" rel="noopener"><span class="pr-repo">nuphos/nuphos <em>823 ★</em></span><span class="pr-title">iOS: answer a refused Stop with an alert<small>#2029 · Nov 11, 2026</small></span><span class="pr-state merged">Merged</span></a></li>
-          <li><a href="https://github.com/nuphos/nuphos/pull/1808" rel="noopener"><span class="pr-repo">nuphos/nuphos <em>823 ★</em></span><span class="pr-title">iOS: reach the newest row on the first “Scroll to latest” tap<small>#1808 · Nov 8, 2026</small></span><span class="pr-state merged">Merged</span></a></li>
-        </ul>
-
-        <h3 class="gh-sub reveal">Recent builds <small><a class="link" href="html/work.html#research">All write-ups ↗</a></small></h3>
-        <div class="repo-grid compact">
-          <a class="repo reveal" href="https://github.com/Vivek-Chaudhari30/learn-to-remember" rel="noopener">
-            <h3>learn-to-remember <span aria-hidden="true">↗</span></h3>
-            <p>Multi-turn GRPO + LoRA that teaches a 1.5B model when to trust its notes and when to go back to the source files, with a reward that charges for every token read.</p>
-            <span class="mono">Python · RL · code complete, GPU runs next</span>
-          </a>
-          <a class="repo reveal" href="https://github.com/Vivek-Chaudhari30/RoboCurate-Bench" rel="noopener">
-            <h3>RoboCurate-Bench <span aria-hidden="true">↗</span></h3>
-            <p>A pre-registered benchmark asking whether robot-data cleaners beat size-matched random subsets of the same data, with policy success measured in simulation.</p>
-            <span class="mono">Python · LeRobot · results pending</span>
-          </a>
-          <a class="repo reveal" href="https://github.com/Vivek-Chaudhari30/failure-driven-robot-learning" rel="noopener">
-            <h3>Failure-driven robot learning <span aria-hidden="true">↗</span></h3>
-            <p>Diagnose which manipulation failures more data can actually fix, then spend a fixed acquisition budget there instead of collecting blindly.</p>
-            <span class="mono">Python · Isaac Lab · research in progress</span>
-          </a>
-          <a class="repo reveal" href="https://blue-envelope-six.vercel.app" rel="noopener">
-            <h3>Blue Envelope <span aria-hidden="true">↗</span></h3>
-            <p>Helps MassHealth members keep coverage: photograph a renewal letter, read it explained in six languages, and build a proof packet. OCR runs on the phone.</p>
-            <span class="mono">Hackachusetts 2026 · Next.js · live</span>
-          </a>
-          <a class="repo reveal" href="https://constant-buffers.vercel.app" rel="noopener">
-            <h3>Constant Buffers <span aria-hidden="true">↗</span></h3>
-            <p>A smart kiosk for MBTA train cars: every train on the T live, a phone runner game with car leaderboards, and a sticker for the car champion.</p>
-            <span class="mono">BostonHacks 2026 · Next.js · Supabase · live</span>
-          </a>
-          <a class="repo reveal" href="https://nose-studio.vercel.app" rel="noopener">
-            <h3>Nose Studio <span aria-hidden="true">↗</span></h3>
-            <p>Scan a face with an iPhone (ARKit) or a webcam, then edit the nose in 3D in the browser. The two halves meet at one JSON mesh contract.</p>
-            <span class="mono">Swift · React · Three.js · live</span>
-          </a>
-        </div>
-      </div>
-    </section>
-
-    <!-- Education -->
-    <section class="section" id="education" aria-labelledby="edu-title">
-      <div class="wrap">
-        <header class="section-head reveal">
-          <div>
-            <span class="eyebrow">Education</span>
-            <h2 id="edu-title">Computer science, end to end.</h2>
-          </div>
-        </header>
-        <div class="edu-grid">
-          <article class="edu reveal">
-            <span class="eyebrow">Aug 2026 – May 2028</span>
-            <h3>Northeastern University</h3>
-            <p>M.S. Computer Science · Khoury College of Computer Sciences</p>
-          </article>
-          <article class="edu reveal">
-            <span class="eyebrow">Aug 2022 – May 2026</span>
-            <h3>DA-IICT</h3>
-            <p>B.Tech, Information &amp; Communication Technology</p>
-            <ul class="tags" aria-label="Coursework">
-              <li class="tag">Machine Learning</li><li class="tag">Deep Learning</li><li class="tag">DSA</li>
-              <li class="tag">Operating Systems</li><li class="tag">DBMS</li><li class="tag">Networks</li>
-            </ul>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- Contact CTA -->
-    <section class="section" aria-labelledby="cta-title">
-      <div class="wrap cta reveal">
-        <div>
-          <span class="eyebrow">Contact</span>
-          <h2 id="cta-title" style="margin-top:16px">Let's build something that ships.</h2>
-          <p>Working on inference, post-training, or agents that have to hold up in front of real customers? I'd like to hear about it.</p>
-          <div class="actions">
-            <a class="btn btn-primary" href="mailto:vivek.cs.study@gmail.com">Email me <span class="arr" aria-hidden="true">↗</span></a>
-            <a class="btn" href="html/contact.html">All contact options</a>
-          </div>
-        </div>
-        <div class="contact-list">
-          <a href="mailto:vivek.cs.study@gmail.com"><span class="k">Email</span><span class="v">vivek.cs.study@gmail.com</span><span class="a" aria-hidden="true">↗</span></a>
-          <a href="https://github.com/Vivek-Chaudhari30" rel="noopener"><span class="k">GitHub</span><span class="v">Vivek-Chaudhari30</span><span class="a" aria-hidden="true">↗</span></a>
-          <a href="https://www.linkedin.com/in/vivek-kirankumar-chaudhari/" rel="noopener"><span class="k">LinkedIn</span><span class="v">Connect with me</span><span class="a" aria-hidden="true">↗</span></a>
-        </div>
-      </div>
-    </section>
+  <main>
+    <div class="wrapper">
+      <article class="bio">
+        <img class="portrait" src="images/vivek-face.jpg" alt="Portrait of Vivek Chaudhari" width="230" height="230">
+        <p>I'm Vivek Chaudhari, a software engineer who builds AI systems, from inference to product. I'm doing my M.S. in Computer Science at <a href="https://www.khoury.northeastern.edu/" rel="noopener">Northeastern University</a> (Khoury College) in Boston, graduating in 2028.</p>
+        <p>Most recently I was a forward deployed engineer on the founding team at Context Labs, where I took 15+ enterprise customers from proof of concept to production in under six weeks. I owned the context-engineering layer: a 3-tier retrieval stack (vector search, GraphRAG, and semantic search) that cut token and inference cost by more than half, and custom MCP servers that let agents work across customers' CRMs, drives, and warehouses. Before that I led fraud detection at Avenues AI over 270K–300K transactions a day, and was the only engineer on a farm-machinery rental marketplace at Toya Agrisolutions. <a href="experience.html">More on my experience</a>.</p>
+        <p>I founded Quantum AI Solutions, an applied-AI studio. Its product, <a href="https://www.blastrai.com" rel="noopener">Blastr AI</a>, runs the outbound sales funnel end to end, including AI voice calls in English, Hindi, and Gujarati. It has handled 15,000+ minutes of production calls for paying clients.</p>
+        <p>I like building things from scratch to understand them. <a href="https://github.com/Vivek-Chaudhari30/Paged_Serve" rel="noopener">PagedServe</a> is an LLM inference server with a paged KV cache, continuous batching, and a custom CUDA paged-attention kernel, checked token for token against HuggingFace. <a href="https://github.com/Vivek-Chaudhari30/GRPO-Zero" rel="noopener">GRPO-Zero</a> is GRPO written by hand; it lifted Qwen2.5-0.5B from 42.8% to 47.2% on the full GSM8K test set.</p>
+        <p>Right now I'm researching questions that have easy, wrong answers. Can a small model learn when to trust its notes (<a href="https://github.com/Vivek-Chaudhari30/learn-to-remember" rel="noopener">learn-to-remember</a>)? Does cleaning robot data actually help (<a href="https://github.com/Vivek-Chaudhari30/RoboCurate-Bench" rel="noopener">RoboCurate-Bench</a>)? Which robot failures can more data <a href="https://github.com/Vivek-Chaudhari30/failure-driven-robot-learning" rel="noopener">actually fix</a>? Every repo says "not run" until a real run fills it in.</p>
+        <p>I send fixes upstream to <a href="open-source.html">open source</a>, with merged pull requests in claude-seo and nuphos and more in review at Hugging Face LeRobot and Y Combinator's qm. I also build at hackathons: <a href="https://blue-envelope-six.vercel.app" rel="noopener">Blue Envelope</a> at Hackachusetts 2026 and <a href="https://constant-buffers.vercel.app" rel="noopener">Constant Buffers</a> at BostonHacks 2026. <a href="projects.html">All my projects</a>.</p>
+        <p>Before Northeastern, I did a B.Tech in Information and Communication Technology at DA-IICT.</p>
+        <p>I'm active on <a href="https://github.com/Vivek-Chaudhari30" rel="noopener">GitHub</a>. You can also find me on <a href="https://www.linkedin.com/in/vivek-kirankumar-chaudhari/" rel="noopener">LinkedIn</a> and <a href="https://x.com/Chaudhar1Vivek" rel="noopener">X</a>, or read my <a href="https://drive.google.com/file/d/1iyHjNIlwNmhAfoFey6BszGlsNfRY1gGX/view?usp=sharing" rel="noopener">resume</a>.</p>
+        <p>I'm looking for Summer 2027 internships in ML and LLM engineering, in the Bay Area or remote. <a href="mailto:vivek.cs.study@gmail.com">Reach out</a> if you want to work together!</p>
+      </article>
+    </div>
   </main>
 
   <footer class="site-footer">
-    <div class="wrap footer-grid">
-      <span class="footer-brand">
-        <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true" style="width:22px;height:22px"><rect width="32" height="32" rx="8"/><path class="fg" d="M6.5 10 11.2 22.2 15.9 10" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path class="fg" d="M25.6 11.8a6 6 0 1 0 0 8.4" fill="none" stroke-width="2.4" stroke-linecap="round"/><circle cx="25.6" cy="16" r="1.5" fill="#6f8bff"/></svg>
-        © 2026 Vivek Chaudhari
-      </span>
-      <nav aria-label="Footer">
-        <a href="html/work.html">Work</a><a href="html/skills.html">Skills</a><a href="html/about.html">About</a><a href="html/contact.html">Contact</a><a href="https://github.com/Vivek-Chaudhari30" rel="noopener">GitHub</a>
-      </nav>
+    <div class="wrapper">
+      <p class="footer-name">Vivek Chaudhari</p>
+      <div class="footer-cols">
+        <ul>
+          <li><a href="mailto:vivek.cs.study@gmail.com">vivek.cs.study@gmail.com</a></li>
+          <li>Boston, Massachusetts</li>
+        </ul>
+        <ul>
+          <li><a href="https://github.com/Vivek-Chaudhari30" rel="noopener">GitHub</a></li>
+          <li><a href="https://www.linkedin.com/in/vivek-kirankumar-chaudhari/" rel="noopener">LinkedIn</a></li>
+          <li><a href="https://x.com/Chaudhar1Vivek" rel="noopener">X</a></li>
+        </ul>
+        <div>
+          <p>I build AI systems, from inference to product.</p>
+          <p>Looking for Summer 2027 internships in ML and LLM engineering, in the Bay Area or remote.</p>
+        </div>
+      </div>
     </div>
   </footer>
 </body>

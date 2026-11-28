@@ -13,7 +13,10 @@ experience.html     Work, education, skills
 open-source.html    Pull requests to other projects (snapshot as of Nov 2026)
 style.css           All styles; light and dark follow the system, overridden by the header toggle
 theme.js            Light/dark toggle, remembered in localStorage
-images/             Portrait, favicon, Open Graph image
+404.html            Shown by GitHub Pages for any missing path (uses root-absolute URLs)
+robots.txt          Points crawlers to the sitemap
+sitemap.xml         The four pages; bump <lastmod> when content changes
+images/             Portrait (vivek-face.jpg is cropped from vivek.jpg), favicon, og.jpg share image
 html/*.html         Redirects from the old design's URLs (work, skills, about, contact)
 ```
 

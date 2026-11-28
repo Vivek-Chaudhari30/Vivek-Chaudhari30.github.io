@@ -9,19 +9,54 @@
   <meta name="author" content="Vivek Chaudhari">
   <meta property="og:title" content="Vivek Chaudhari">
   <meta property="og:description" content="Vivek Chaudhari is a software engineer building AI systems, from inference to product. M.S. CS at Northeastern, founder of Quantum AI Solutions.">
-  <meta property="og:image" content="https://vivek-chaudhari30.github.io/images/og.png">
+  <link rel="canonical" href="https://vivek-chaudhari30.github.io/">
+  <meta property="og:type" content="profile">
+  <meta property="og:site_name" content="Vivek Chaudhari">
+  <meta property="og:url" content="https://vivek-chaudhari30.github.io/">
+  <meta property="og:image" content="https://vivek-chaudhari30.github.io/images/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Vivek Chaudhari, software engineer building AI systems, from inference to product.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@Chaudhar1Vivek">
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#121212" media="(prefers-color-scheme: dark)">
   <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;1,400&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lora&display=swap">
   <link rel="stylesheet" href="style.css">
   <script src="theme.js" defer></script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Vivek Chaudhari",
+    "url": "https://vivek-chaudhari30.github.io/",
+    "image": "https://vivek-chaudhari30.github.io/images/vivek-face.jpg",
+    "jobTitle": "Software Engineer",
+    "description": "Software engineer building AI systems, from inference to product.",
+    "email": "mailto:vivek.cs.study@gmail.com",
+    "address": { "@type": "PostalAddress", "addressLocality": "Boston", "addressRegion": "MA", "addressCountry": "US" },
+    "alumniOf": [
+      { "@type": "CollegeOrUniversity", "name": "Northeastern University" },
+      { "@type": "CollegeOrUniversity", "name": "Dhirubhai Ambani Institute of Information and Communication Technology (DA-IICT)" }
+    ],
+    "founder": { "@type": "Organization", "name": "Quantum AI Solutions", "url": "https://www.blastrai.com" },
+    "knowsAbout": ["Large language models", "LLM inference", "Reinforcement learning", "AI agents", "Retrieval-augmented generation"],
+    "sameAs": [
+      "https://github.com/Vivek-Chaudhari30",
+      "https://www.linkedin.com/in/vivek-kirankumar-chaudhari/",
+      "https://x.com/Chaudhar1Vivek"
+    ]
+  }
+  </script>
 </head>
 <body>
   <header class="site-header">
     <div class="wrapper">
-      <a class="site-title" href="index.html">Vivek Chaudhari</a>
+      <h1 class="site-title-h"><a class="site-title" href="index.html">Vivek Chaudhari</a></h1>
       <nav class="site-nav" aria-label="Main">
         <a href="index.html" aria-current="page">About</a>
         <a href="projects.html">Projects</a>
@@ -40,9 +75,15 @@
         <p>I'm Vivek Chaudhari, a software engineer who builds AI systems, from inference to product. I'm doing my M.S. in Computer Science at <a href="https://www.khoury.northeastern.edu/" rel="noopener">Northeastern University</a> (Khoury College) in Boston, graduating in 2028.</p>
         <p>Most recently I was a forward deployed engineer on the founding team at Context Labs, where I took 15+ enterprise customers from proof of concept to production in under six weeks. I owned the context-engineering layer: a 3-tier retrieval stack (vector search, GraphRAG, and semantic search) that cut token and inference cost by more than half, and custom MCP servers that let agents work across customers' CRMs, drives, and warehouses. Before that I led fraud detection at Avenues AI over 270K–300K transactions a day, and was the only engineer on a farm-machinery rental marketplace at Toya Agrisolutions. <a href="experience.html">More on my experience</a>.</p>
         <p>I founded Quantum AI Solutions, an applied-AI studio. Its product, <a href="https://www.blastrai.com" rel="noopener">Blastr AI</a>, runs the outbound sales funnel end to end, including AI voice calls in English, Hindi, and Gujarati. It has handled 15,000+ minutes of production calls for paying clients.</p>
-        <p>I like building things from scratch to understand them. <a href="https://github.com/Vivek-Chaudhari30/Paged_Serve" rel="noopener">PagedServe</a> is an LLM inference server with a paged KV cache, continuous batching, and a custom CUDA paged-attention kernel, checked token for token against HuggingFace. <a href="https://github.com/Vivek-Chaudhari30/GRPO-Zero" rel="noopener">GRPO-Zero</a> is GRPO written by hand; it lifted Qwen2.5-0.5B from 42.8% to 47.2% on the full GSM8K test set.</p>
-        <p>Right now I'm researching questions that have easy, wrong answers. Can a small model learn when to trust its notes (<a href="https://github.com/Vivek-Chaudhari30/learn-to-remember" rel="noopener">learn-to-remember</a>)? Does cleaning robot data actually help (<a href="https://github.com/Vivek-Chaudhari30/RoboCurate-Bench" rel="noopener">RoboCurate-Bench</a>)? Which robot failures can more data <a href="https://github.com/Vivek-Chaudhari30/failure-driven-robot-learning" rel="noopener">actually fix</a>? Every repo says "not run" until a real run fills it in.</p>
-        <p>I send fixes upstream to <a href="open-source.html">open source</a>, with merged pull requests in claude-seo and nuphos and more in review at Hugging Face LeRobot and Y Combinator's qm. I also build at hackathons: <a href="https://blue-envelope-six.vercel.app" rel="noopener">Blue Envelope</a> at Hackachusetts 2026 and <a href="https://constant-buffers.vercel.app" rel="noopener">Constant Buffers</a> at BostonHacks 2026. <a href="projects.html">All my projects</a>.</p>
+        <p>I like building things from scratch to understand them. A few I'm proud of:</p>
+        <ul class="highlights">
+          <li><a href="https://github.com/Vivek-Chaudhari30/Paged_Serve" rel="noopener">PagedServe</a>: an LLM inference server from scratch, with a paged KV cache, continuous batching, and a custom CUDA paged-attention kernel. 44/44 golden cases match HuggingFace token for token.</li>
+          <li><a href="https://github.com/Vivek-Chaudhari30/GRPO-Zero" rel="noopener">GRPO-Zero</a>: GRPO written by hand. It lifted Qwen2.5-0.5B from 42.8% to 47.2% on all 1,319 GSM8K test problems (p ≈ 0.0005).</li>
+          <li><a href="https://www.blastrai.com" rel="noopener">Blastr AI</a>: 15,000+ minutes of production AI voice calls in three languages, for paying clients.</li>
+          <li><a href="open-source.html">Open source</a>: merged pull requests in claude-seo and nuphos, and more in review at Hugging Face LeRobot and Y Combinator's qm.</li>
+        </ul>
+        <p>Right now I'm researching questions that have easy, wrong answers. Can a small model learn when to trust its notes (<a href="https://github.com/Vivek-Chaudhari30/learn-to-remember" rel="noopener">learn-to-remember</a>)? Does cleaning robot data actually help (<a href="https://github.com/Vivek-Chaudhari30/RoboCurate-Bench" rel="noopener">RoboCurate-Bench</a>)? Which robot failures can more data <a href="https://github.com/Vivek-Chaudhari30/failure-driven-robot-learning" rel="noopener">actually fix</a>? The code is written and the GPU runs are next; each repo will report results only from real runs.</p>
+        <p>I also build at hackathons: <a href="https://blue-envelope-six.vercel.app" rel="noopener">Blue Envelope</a> at Hackachusetts 2026 and <a href="https://constant-buffers.vercel.app" rel="noopener">Constant Buffers</a> at BostonHacks 2026. <a href="projects.html">All my projects</a>.</p>
         <p>Before Northeastern, I did a B.Tech in Information and Communication Technology at DA-IICT.</p>
         <p>I'm active on <a href="https://github.com/Vivek-Chaudhari30" rel="noopener">GitHub</a>. You can also find me on <a href="https://www.linkedin.com/in/vivek-kirankumar-chaudhari/" rel="noopener">LinkedIn</a> and <a href="https://x.com/Chaudhar1Vivek" rel="noopener">X</a>, or read my <a href="https://drive.google.com/file/d/1iyHjNIlwNmhAfoFey6BszGlsNfRY1gGX/view?usp=sharing" rel="noopener">resume</a>.</p>
         <p>I'm looking for Summer 2027 internships in ML and LLM engineering, in the Bay Area or remote. <a href="mailto:vivek.cs.study@gmail.com">Reach out</a> if you want to work together!</p>

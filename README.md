@@ -7,8 +7,10 @@ Plain HTML, CSS, and vanilla JS. No framework, no build step. GitHub Pages serve
 ## Structure
 
 ```
-index.html              Home: hero, profile, experience, impact, skills, demos, results, education, contact
-html/work.html          Experience and projects in detail (anchors: #context-labs, #avenues-ai, #toya, #blastr-ai, #pagedserve, #grpo-zero)
+index.html              Home: hero, profile, experience, impact, skills, demos, results, GitHub (open-source PRs + recent builds), education, contact
+html/work.html          Experience and projects in detail (anchors: #context-labs, #avenues-ai, #toya, #blastr-ai, #pagedserve, #grpo-zero,
+                        #research, #learn-to-remember, #robocurate-bench, #failure-driven, #hackathons, #blue-envelope,
+                        #constant-buffers, #open-source, #more)
 html/skills.html        Skills grouped by area
 html/about.html         About
 html/contact.html       Contact
@@ -21,6 +23,10 @@ images/                 VC monogram, favicon, Open Graph image, touch icon
 ## Interactive demos
 
 The three demos on the home page (PagedServe, GRPO-Zero, Blastr AI) are defined in `assets/js/site.js`. Each demo is a list of step snapshots, and `render()` makes the stage match a snapshot, so Next, Replay, and jumping to any step all stay consistent. Demos autoplay once when scrolled into view, stop as soon as the visitor interacts, and never autoplay when `prefers-reduced-motion` is set.
+
+## Keeping numbers honest
+
+Every project number on the site comes from the project's own GitHub README. PagedServe shows correctness results only (44/44 golden cases, bit-identical logits, KV utilization) because its README publishes no performance numbers until a pinned-GPU sweep is committed. GRPO-Zero shows the full-test-set run from 2026-10-29 (42.76% → 47.16% pass@1, n = 1,319). The open-source PR list on the home and Work pages is a snapshot as of November 2026: update the status pills when PRs merge.
 
 ## Run locally
 

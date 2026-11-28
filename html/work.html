@@ -4,14 +4,14 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Work · Vivek Chaudhari</title>
-  <meta name="description" content="Experience and projects: forward deployed AI at Context Labs, fraud detection at Avenues AI, a founding build at Toya, plus PagedServe, GRPO-Zero, and Blastr AI.">
+  <meta name="description" content="Experience and projects: forward deployed AI at Context Labs, fraud detection at Avenues AI, a founding build at Toya, plus PagedServe, GRPO-Zero, Blastr AI, robot-learning research, hackathon builds, and open-source pull requests.">
   <link rel="canonical" href="https://vivek-chaudhari30.github.io/html/work.html">
   <meta name="theme-color" content="#f5f4f0" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#0d0d0f" media="(prefers-color-scheme: dark)">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Vivek Chaudhari">
   <meta property="og:title" content="Work · Vivek Chaudhari">
-  <meta property="og:description" content="What I built, how it works, and what changed: enterprise AI, fintech, inference, and RL post-training.">
+  <meta property="og:description" content="What I built, how it works, and what changed: enterprise AI, fintech, inference, RL post-training, research, and open source.">
   <meta property="og:url" content="https://vivek-chaudhari30.github.io/html/work.html">
   <meta property="og:image" content="https://vivek-chaudhari30.github.io/images/og.png">
   <meta name="twitter:card" content="summary_large_image">
@@ -48,7 +48,7 @@
       <div class="wrap">
         <span class="eyebrow">Work · Experience and projects</span>
         <h1>AI systems in production. <span>Measured, not guessed.</span></h1>
-        <p>From forward deployed enterprise AI at Context Labs to fraud detection over live payment streams, a founding marketplace build, and the inference and post-training projects I build on my own. Here is what I built, how it works, and what changed.</p>
+        <p>From forward deployed enterprise AI at Context Labs to fraud detection over live payment streams, a founding marketplace build, the inference and post-training systems I build from scratch, robot-learning research, hackathon builds, and fixes sent upstream to open source. Here is what I built, how it works, and what changed.</p>
         <div class="chips">
           <a class="chip-link" href="#context-labs">Context Labs</a>
           <a class="chip-link" href="#avenues-ai">Avenues AI</a>
@@ -56,6 +56,10 @@
           <a class="chip-link" href="#blastr-ai">Blastr AI</a>
           <a class="chip-link" href="#pagedserve">PagedServe</a>
           <a class="chip-link" href="#grpo-zero">GRPO-Zero</a>
+          <a class="chip-link" href="#research">Research</a>
+          <a class="chip-link" href="#hackathons">Hackathons</a>
+          <a class="chip-link" href="#open-source">Open source</a>
+          <a class="chip-link" href="#more">More on GitHub</a>
         </div>
       </div>
     </section>
@@ -171,24 +175,29 @@
         <div class="entry-side">
           <span class="num">05 / Project</span>
           <h2>PagedServe</h2>
-          <p class="role">High-throughput LLM inference server</p>
-          <p class="meta">Python · PyTorch · C++17 / pybind11<br>CUDA · FastAPI</p>
+          <p class="role">LLM inference server, from scratch</p>
+          <p class="meta">Python · PyTorch · CUDA<br>C++17 / pybind11 · FastAPI</p>
           <a class="link" href="https://github.com/Vivek-Chaudhari30/Paged_Serve" rel="noopener">View on GitHub <span aria-hidden="true">↗</span></a>
           <a class="link" href="../index.html#demo-pagedserve">Interactive demo <span aria-hidden="true">↗</span></a>
         </div>
         <div class="entry-main">
-          <h3>The core mechanisms of modern LLM serving, from scratch.</h3>
-          <p>Paged memory for the KV cache, a scheduler that works per decode step, and prefix sharing, with a benchmark harness to keep the numbers honest.</p>
+          <h3>The mechanisms that make vLLM fast, rebuilt without importing any of it.</h3>
+          <p>Paged KV memory, an iteration-level scheduler, prefix sharing, and a hand-written CUDA decode kernel, all behind an OpenAI-compatible API. The Llama-family forward pass (RMSNorm, RoPE, GQA, SwiGLU) is hand-written too. HuggingFace is only the reference the output is checked against.</p>
           <div class="stat-row">
-            <div class="stat"><strong>3.4×</strong><span>more concurrent sequences in the same GPU memory</span></div>
-            <div class="stat"><strong>6.8×</strong><span>throughput over HuggingFace generate() at 32 concurrent</span></div>
-            <div class="stat"><strong>61%</strong><span>lower P99 TTFT on shared-prefix traffic</span></div>
+            <div class="stat"><strong>44 / 44</strong><span>golden cases match HuggingFace token for token on a Tesla T4</span></div>
+            <div class="stat"><strong>Identical</strong><span>logits, bit for bit, from the paged and contiguous backends</span></div>
+            <div class="stat"><strong>87.8%</strong><span>KV slot utilization at 96 generated tokens, vs 8.6% contiguous</span></div>
           </div>
           <ul class="bullets">
-            <li><strong>Paged KV cache</strong>: a fixed-size block allocator with per-sequence block tables replacing contiguous max-length pre-allocation, fitting 3.4× more concurrent sequences in the same GPU memory.</li>
-            <li><strong>Continuous batching</strong> with a per-decode-step scheduler that admits, preempts, and retires requests mid-flight: 6.8× throughput over HuggingFace generate() at 32 concurrent requests.</li>
-            <li><strong>Block-aligned prefix caching</strong> with refcounted shared blocks: P99 time-to-first-token down 61% on shared-prefix traffic.</li>
-            <li>C++17/pybind11 bindings, a FastAPI serving layer, and a <strong>reproducible benchmark harness</strong>: 1–64 concurrency sweep, medians over 3 warmed runs, matched GPU, model, and sampling.</li>
+            <li><strong>Paged KV cache</strong>: fixed-size blocks and per-sequence block tables replace preallocating the max length per request, so a sequence wastes at most <code>block_size − 1</code> slots.</li>
+            <li><strong>Continuous batching</strong>: an iteration-level scheduler admits, preempts (recompute or swap), and retires requests between decode steps. Forced preemption doesn't change the output under either policy.</li>
+            <li><strong>Prefix caching</strong>: blocks hashed as a chain, refcounted, copied on write, and evicted LRU. A prefix-cache hit changes the prefill shape and kernel, and the output is still identical.</li>
+            <li><strong>Custom CUDA paged attention</strong>: a decode kernel that reads K/V in place through the block table with an online softmax, plus scatter, copy, and swap kernels bound through pybind11. Chunked prefill and bucketed CUDA-graph replay sit behind flags.</li>
+            <li><strong>OpenAI-compatible server</strong>: <code>/v1/completions</code> and <code>/v1/chat/completions</code> over FastAPI with SSE streaming, full sampling, <code>n &gt; 1</code> through block-table forking, and immediate block release on client disconnect.</li>
+            <li><strong>Honest benchmarking</strong>: a load generator and ablation sweeps built before any optimization, with one rule above the rest: no performance number gets published until a pinned-GPU sweep has run and its raw output is committed. That sweep is next.</li>
+          </ul>
+          <ul class="tags" aria-label="Technologies">
+            <li class="tag">Paged attention</li><li class="tag">Continuous batching</li><li class="tag">Prefix caching</li><li class="tag">CUDA</li><li class="tag">pybind11</li><li class="tag">CUDA graphs</li><li class="tag">OpenAI API</li><li class="tag">CI</li>
           </ul>
         </div>
       </article>
@@ -198,30 +207,166 @@
           <span class="num">06 / Project</span>
           <h2>GRPO-Zero</h2>
           <p class="role">RL post-training pipeline for LLM reasoning</p>
-          <p class="meta">Python · PyTorch · TRL<br>Hugging Face · LoRA</p>
+          <p class="meta">Python · PyTorch · LoRA<br>Hugging Face · 1× RTX A6000</p>
           <a class="link" href="https://github.com/Vivek-Chaudhari30/GRPO-Zero" rel="noopener">View on GitHub <span aria-hidden="true">↗</span></a>
           <a class="link" href="../index.html#demo-grpo">Interactive demo <span aria-hidden="true">↗</span></a>
         </div>
         <div class="entry-main">
-          <h3>GRPO from scratch, verified on GSM8K.</h3>
-          <p>Group Relative Policy Optimization implemented by hand to post-train a small open model on grade-school math with a verifiable reward.</p>
+          <h3>GRPO from scratch, verified on the full GSM8K test set.</h3>
+          <p>RL from verifiable rewards with no learned reward model, no critic, and no library trainer. Rollout, group-relative advantages, the clipped objective, and the KL penalty are all written by hand. TRL is used only to cross-check the math.</p>
           <div class="stat-row">
-            <div class="stat"><strong>34.2% → 51.6%</strong><span>GSM8K pass@1, Qwen2.5-0.5B-Instruct</span></div>
-            <div class="stat"><strong>500</strong><span>held-out problems, 8 samples per problem</span></div>
+            <div class="stat"><strong>42.76% → 47.16%</strong><span>greedy pass@1, Qwen2.5-0.5B-Instruct, n = 1,319</span></div>
+            <div class="stat"><strong>+4.4 pts</strong><span>163 problems fixed, 105 broken; exact McNemar p ≈ 0.0005</span></div>
+            <div class="stat"><strong>79% → 97%</strong><span>completions in the #### / \boxed{} answer format</span></div>
+            <div class="stat"><strong>53</strong><span>model-free unit tests on the verifier and GRPO math</span></div>
           </div>
           <ul class="bullets">
-            <li><strong>GRPO implemented from scratch</strong> to post-train Qwen2.5-0.5B-Instruct: verified GSM8K pass@1 from 34.2% to 51.6% (8 samples/problem, 500 held-out problems).</li>
-            <li><strong>Composite rewards</strong> (correctness + format shaping), group-relative advantages, and KL regularization.</li>
-            <li>Diagnosed <strong>reward-hacking failure modes</strong> from training dynamics. Every run gated behind smoke-test and overfit presets; LoRA training on Colab GPUs after local development on Apple Silicon (MPS).</li>
+            <li><strong>Verifiable reward</strong>: a deterministic, unit-tested verifier extracts and normalizes the final answer. 1.0 for correct plus a 0.1 format bonus that is independent of correctness, so it shapes style without inflating the signal.</li>
+            <li><strong>Group-relative advantages</strong> over 8 completions per prompt replace PPO's value network, followed by a PPO-style clipped policy loss and a k3 KL penalty to a frozen reference.</li>
+            <li><strong>Memory levers</strong>: the reference is the same model with the LoRA adapter switched off (no second copy), bf16, gradient checkpointing, micro-batched log-prob passes, and resumable checkpoints that survive GPU-quota disconnects.</li>
+            <li><strong>The run</strong>: 200 steps on one RTX A6000. The share of correct rollouts rose from about 25% to about 46% while KL to the base stayed near 0.025. Raw logs, per-step training logs, and completions are committed with the results.</li>
+          </ul>
+          <ul class="tags" aria-label="Technologies">
+            <li class="tag">GRPO</li><li class="tag">RLVR</li><li class="tag">LoRA</li><li class="tag">PyTorch</li><li class="tag">Hugging Face</li><li class="tag">Paired statistics</li>
           </ul>
         </div>
       </article>
 
+      <header class="group-title" id="research">
+        <span class="eyebrow">Research in progress</span>
+        <h2 style="margin-top:16px">Questions I'm testing now.</h2>
+        <p>Pre-registered protocols, paired statistics, and code that is finished before the GPU runs. Each repository reports "not run" until a real run fills it in.</p>
+      </header>
+
+      <article class="entry" id="learn-to-remember">
+        <div class="entry-side">
+          <span class="num">07 / Research</span>
+          <h2>learn-to-remember</h2>
+          <p class="role">RL for memory use in small LLMs</p>
+          <p class="meta">Python · PyTorch · GRPO + LoRA<br>Qwen2.5-1.5B-Instruct</p>
+          <a class="link" href="https://github.com/Vivek-Chaudhari30/learn-to-remember" rel="noopener">View on GitHub <span aria-hidden="true">↗</span></a>
+        </div>
+        <div class="entry-main">
+          <h3>Can a 1.5B model learn when to trust its notes?</h3>
+          <p>The successor to GRPO-Zero. A small model answers questions about a synthetic company using a notes index that is imperfect on purpose, and has to learn from reward alone which notes to read, when they are stale or missing, and when to fall back to the raw files.</p>
+          <div class="stat-row">
+            <div class="stat"><strong>98.7–100%</strong><span>oracle accuracy on the eval sets, so the task is solvable</span></div>
+            <div class="stat"><strong>5</strong><span>pre-stated research questions, each with a hypothesis and figure</span></div>
+          </div>
+          <ul class="bullets">
+            <li><strong>Reward</strong> = correctness + format bonus − λ · tokens read, so efficiency is trained, not hoped for.</li>
+            <li><strong>Multi-turn GRPO</strong> with tools (<code>search_notes</code>, <code>read_note</code>, <code>search_files</code>, <code>read_file</code>, <code>answer</code>): loss masked to sampled tokens, exact sampled token ids kept, chunked checkpointed log-probs for long contexts.</li>
+            <li><strong>Stress tests</strong> for notes drift (v0 to v3) and transfer to an unseen company, plus behavior analysis of when the model falls back to files.</li>
+            <li><strong>Status</strong>: milestones M0–M6 are written and tested. Training and evaluation run next on a single GPU, with bootstrap CIs and exact McNemar tests on paired questions.</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="entry" id="robocurate-bench">
+        <div class="entry-side">
+          <span class="num">08 / Research</span>
+          <h2>RoboCurate-Bench</h2>
+          <p class="role">Benchmark for robot-data curation</p>
+          <p class="meta">Python · LeRobot<br>Simulation evaluation</p>
+          <a class="link" href="https://github.com/Vivek-Chaudhari30/RoboCurate-Bench" rel="noopener">View on GitHub <span aria-hidden="true">↗</span></a>
+        </div>
+        <div class="entry-main">
+          <h3>Does cleaning your robot data actually help?</h3>
+          <p>Many tools promise to find the bad demonstrations in a robot dataset. This benchmark tests whether training on what a cleaner keeps beats training on size-matched random subsets of the same data: the placebo.</p>
+          <ul class="bullets">
+            <li><strong>Placebo-controlled</strong>: every entrant is compared against at least 8 random subsets of the same size, plus full data, under one fixed training protocol.</li>
+            <li><strong>Training runs are the unit</strong>: each run contributes one success rate over 200+ fixed eval rollouts, and subset luck is part of the error bar (balanced prediction t-test, Holm-corrected).</li>
+            <li><strong>No peeking</strong>: cleaners never see labels, eval code, or eval seeds. A label oracle shows whether curation can help on a task at all, and my own scorer is frozen before any result.</li>
+            <li><strong>Status</strong>: the software core and launch entrants are built and tested on CPU. GPU calibration is next.</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="entry" id="failure-driven">
+        <div class="entry-side">
+          <span class="num">09 / Research</span>
+          <h2>Failure-driven robot learning</h2>
+          <p class="role">Targeted data acquisition for manipulation</p>
+          <p class="meta">Python · Isaac Lab<br>Franka Panda cube lift</p>
+          <a class="link" href="https://github.com/Vivek-Chaudhari30/failure-driven-robot-learning" rel="noopener">View on GitHub <span aria-hidden="true">↗</span></a>
+        </div>
+        <div class="entry-main">
+          <h3>Don't collect more data. Diagnose, then collect the right data.</h3>
+          <p>Evaluate a behavior-cloning policy over a controlled condition space, label every failure from simulator ground truth, and decide which failing regions more data can fix (coverage gaps) and which it can't (observability, expert, or capacity limits).</p>
+          <ul class="bullets">
+            <li>Spends a fixed, cost-honest acquisition budget only where data is predicted to help, then retrains and repeats.</li>
+            <li>Compared against uniform domain randomization, naive failure replay, coverage heuristics, and DAgger under a pre-registered, multi-seed, paired protocol.</li>
+            <li><strong>Status</strong>: the full pipeline runs end to end on a laptop stand-in simulator with 51 tests. The Isaac Lab adapter runs next on lab GPUs.</li>
+          </ul>
+        </div>
+      </article>
+
+      <header class="group-title" id="hackathons">
+        <span class="eyebrow">Hackathons</span>
+        <h2 style="margin-top:16px">Built in a weekend, still live.</h2>
+      </header>
+
+      <article class="entry" id="blue-envelope">
+        <div class="entry-side">
+          <span class="num">10 / Hackathon</span>
+          <h2>Blue Envelope</h2>
+          <p class="role">Hackachusetts 2026 · Healthcare &amp; Biotech</p>
+          <p class="meta">Next.js · TypeScript · Supabase<br>tesseract.js · Vercel AI SDK</p>
+          <a class="link" href="https://blue-envelope-six.vercel.app" rel="noopener">Live site <span aria-hidden="true">↗</span></a>
+          <a class="link" href="https://github.com/Vivek-Chaudhari30/Blue-Envelope" rel="noopener">View on GitHub <span aria-hidden="true">↗</span></a>
+        </div>
+        <div class="entry-main">
+          <h3>Keeping MassHealth members covered through the 2027 renewals.</h3>
+          <p>A member photographs the renewal notice that arrives in a blue envelope, sees it explained in their language, finds the easiest way they may already meet the work-and-education rules, builds a proof packet, and sends it through MassHealth's official channels.</p>
+          <ul class="bullets">
+            <li><strong>Private by design</strong>: OCR runs on the phone in a Web Worker and the photo never leaves the device. Eligibility comes from a pure rules engine, never from AI.</li>
+            <li><strong>Grounded AI helper</strong> only when the rules can't help: redacted text, structured output validated with zod, grounding checks, a banned-phrase filter, an 8-second timeout, and a fallback so the app works with no key at all.</li>
+            <li>Six languages with read-aloud, deadline reminders, consented sharing with health-center navigators, and a community-partner sign-off.</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="entry" id="constant-buffers">
+        <div class="entry-side">
+          <span class="num">11 / Hackathon</span>
+          <h2>Constant Buffers</h2>
+          <p class="role">BostonHacks 2026</p>
+          <p class="meta">Next.js · Supabase Realtime<br>MBTA API · Arduino</p>
+          <a class="link" href="https://constant-buffers.vercel.app" rel="noopener">Live site <span aria-hidden="true">↗</span></a>
+          <a class="link" href="https://github.com/Vivek-Chaudhari30/Boston-Surfers" rel="noopener">View on GitHub <span aria-hidden="true">↗</span></a>
+        </div>
+        <div class="entry-main">
+          <h3>A smart kiosk for MBTA train cars.</h3>
+          <p>Riders see every train on the T live, scan a QR to play a runner game on their own phone, and compete on car and daily leaderboards. The car champion gets a sticker from an Arduino dispenser when they get off.</p>
+          <ul class="bullets">
+            <li><strong>Live map</strong> of 118 stations generated from MBTA data, with one shared upstream call cached for 5 seconds and a recorded 30-minute replay as fallback.</li>
+            <li><strong>Car Race</strong>: every train car is a live multiplayer room over Supabase Realtime, with a kiosk-hosted countdown and podium.</li>
+            <li><strong>Server-side anti-cheat</strong> on every run, signed rider sessions, rotating HMAC join tokens, atomic claim codes, and rate limits on every write.</li>
+          </ul>
+        </div>
+      </article>
+
+      <header class="group-title" id="open-source">
+        <span class="eyebrow">Open source</span>
+        <h2 style="margin-top:16px">Fixes sent upstream.</h2>
+        <p>Three merged and four in review as of November 2026, across projects with 78k+ combined stars. <a class="link" href="https://github.com/search?type=pullrequests&amp;q=author%3AVivek-Chaudhari30+is%3Apr+is%3Apublic+-user%3AVivek-Chaudhari30" rel="noopener">All my pull requests <span aria-hidden="true">↗</span></a></p>
+      </header>
+      <ul class="pr-list" style="margin-top:32px">
+        <li><a href="https://github.com/yc-software/qm/pull/4057" rel="noopener"><span class="pr-repo">yc-software/qm <em>15.9k ★</em></span><span class="pr-title">Stop a 500 when a team change names one person as both member and admin<small>#4057 · Nov 28, 2026</small></span><span class="pr-state open">In review</span></a></li>
+        <li><a href="https://github.com/AgriciDaniel/claude-seo/pull/526" rel="noopener"><span class="pr-repo">AgriciDaniel/claude-seo <em>33k ★</em></span><span class="pr-title">Compute the SEO Health Score in a script, not by the model<small>#526 · Nov 23, 2026</small></span><span class="pr-state open">In review</span></a></li>
+        <li><a href="https://github.com/AgriciDaniel/claude-seo/pull/525" rel="noopener"><span class="pr-repo">AgriciDaniel/claude-seo <em>33k ★</em></span><span class="pr-title">Report exact and near-duplicate images<small>#525 · Nov 23, 2026</small></span><span class="pr-state open">In review</span></a></li>
+        <li><a href="https://github.com/huggingface/lerobot/pull/5413" rel="noopener"><span class="pr-repo">huggingface/lerobot <em>29.1k ★</em></span><span class="pr-title">Store uint8 video frames as float in [0, 1] in the offline RL replay buffer<small>#5413 · Nov 18, 2026</small></span><span class="pr-state open">In review</span></a></li>
+        <li><a href="https://github.com/AgriciDaniel/claude-seo/pull/457" rel="noopener"><span class="pr-repo">AgriciDaniel/claude-seo <em>33k ★</em></span><span class="pr-title">PDF reports on macOS, clearer errors, canonical loop detection<small>#457 · Nov 15, 2026</small></span><span class="pr-state merged">Merged</span></a></li>
+        <li><a href="https://github.com/nuphos/nuphos/pull/2029" rel="noopener"><span class="pr-repo">nuphos/nuphos <em>823 ★</em></span><span class="pr-title">iOS: answer a refused Stop with an alert<small>#2029 · Nov 11, 2026</small></span><span class="pr-state merged">Merged</span></a></li>
+        <li><a href="https://github.com/nuphos/nuphos/pull/1808" rel="noopener"><span class="pr-repo">nuphos/nuphos <em>823 ★</em></span><span class="pr-title">iOS: reach the newest row on the first “Scroll to latest” tap<small>#1808 · Nov 8, 2026</small></span><span class="pr-state merged">Merged</span></a></li>
+      </ul>
+
       <header class="group-title" id="more">
         <span class="eyebrow">More on GitHub</span>
         <h2 style="margin-top:16px">Smaller builds and experiments.</h2>
+        <p>57 public repositories in all. These are the ones worth a look.</p>
       </header>
-      <div class="repo-grid">
+      <div class="repo-grid three">
         <a class="repo" href="https://github.com/Vivek-Chaudhari30/my_majoor" rel="noopener">
           <h3>Majoor <span aria-hidden="true">↗</span></h3>
           <p>A voice-first macOS menu-bar assistant. Hold a shortcut, speak, and it transcribes, picks the right action, and does it.</p>
@@ -241,6 +386,46 @@
           <h3>DataOps Console <span aria-hidden="true">↗</span></h3>
           <p>A full-stack dashboard for monitoring dataset-generation projects, with an LLM that writes a daily status digest and flags at-risk projects.</p>
           <span class="mono">TypeScript · LLM</span>
+        </a>
+        <a class="repo" href="https://github.com/Vivek-Chaudhari30/face-analyzer" rel="noopener">
+          <h3>Nose Studio <span aria-hidden="true">↗</span></h3>
+          <p>An iPhone ARKit app exports a face mesh, and a React + Three.js site loads it so you can rotate the face and edit the nose in 3D. Also scans from a webcam.</p>
+          <span class="mono">Swift · React · Three.js</span>
+        </a>
+        <a class="repo" href="https://github.com/Vivek-Chaudhari30/olake-postgres-iceberg-spark" rel="noopener">
+          <h3>Postgres → Iceberg CDC <span aria-hidden="true">↗</span></h3>
+          <p>A one-command OLake demo streaming Postgres WAL changes into Apache Iceberg via a REST catalog, verified in Spark, PyIceberg, and DuckDB. Its tests caught real bugs in CDC array encoding and restarts.</p>
+          <span class="mono">Python · Spark · Iceberg · Docker</span>
+        </a>
+        <a class="repo" href="https://github.com/Vivek-Chaudhari30/Project_Nexus" rel="noopener">
+          <h3>Project Nexus <span aria-hidden="true">↗</span></h3>
+          <p>Multi-agent orchestration that turns a goal into a DAG of sub-tasks, routes each to the best LLM, runs code in a sandbox, and reflects until a verifier scores it 0.85 or higher.</p>
+          <span class="mono">Python · Multi-agent</span>
+        </a>
+        <a class="repo" href="https://github.com/Vivek-Chaudhari30/Voice-agent" rel="noopener">
+          <h3>Voice AI agent <span aria-hidden="true">↗</span></h3>
+          <p>An AI phone agent that answers inbound calls and books medical appointments over Twilio and the OpenAI Realtime API, with Redis session state.</p>
+          <span class="mono">TypeScript · Twilio · Realtime API</span>
+        </a>
+        <a class="repo" href="https://github.com/Vivek-Chaudhari30/Ghostwire" rel="noopener">
+          <h3>Ghostwire <span aria-hidden="true">↗</span></h3>
+          <p>A self-hosted AI ghostwriter that drafts daily posts in your own voice with Claude or GPT-4o and publishes them to X from a single GitHub Actions cron job.</p>
+          <span class="mono">Python · GitHub Actions</span>
+        </a>
+        <a class="repo" href="https://github.com/Vivek-Chaudhari30/youtube-rag-pipeline" rel="noopener">
+          <h3>YouTube semantic search <span aria-hidden="true">↗</span></h3>
+          <p>A RAG pipeline over YouTube transcripts: fetch candidates with yt-dlp, embed with sentence-transformers, and rank with FAISS. No API key needed.</p>
+          <span class="mono">Python · FAISS · FastAPI</span>
+        </a>
+        <a class="repo" href="https://github.com/Vivek-Chaudhari30/competitor-directory" rel="noopener">
+          <h3>Competitor Directory <span aria-hidden="true">↗</span></h3>
+          <p>Competitive intelligence for context-engineering companies: a directory of companies and people, a monitoring pipeline for their posts, and daily email digests.</p>
+          <span class="mono">TypeScript · Railway</span>
+        </a>
+        <a class="repo" href="https://github.com/Vivek-Chaudhari30/Corporatify" rel="noopener">
+          <h3>Corporatify <span aria-hidden="true">↗</span></h3>
+          <p>Rewrites informal text into corporate tone with a LangGraph loop of drafting, evaluation, and refinement, behind a Streamlit front end.</p>
+          <span class="mono">Python · LangGraph</span>
         </a>
       </div>
     </div>

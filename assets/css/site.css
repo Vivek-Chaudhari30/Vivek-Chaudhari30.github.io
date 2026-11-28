@@ -721,3 +721,36 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 @media (max-width: 860px) { .gr-row .pill { padding: 2px 6px; } }
 .bl-flow, .demo-steps { scrollbar-width: none; }
 .bl-flow::-webkit-scrollbar, .demo-steps::-webkit-scrollbar { display: none; }
+
+/* GitHub section: stats, open-source PR list, compact repo cards */
+.gh-stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-top: 1px solid var(--line); margin-bottom: clamp(44px, 6vw, 72px); }
+.gh-stats li { padding: 22px 22px 0 0; }
+.gh-stats li + li { padding-left: 22px; border-left: 1px solid var(--line); }
+.gh-stats strong { display: block; font-size: clamp(32px, 4vw, 48px); font-weight: 300; letter-spacing: -0.045em; line-height: 1; }
+.gh-stats span { display: block; margin-top: 10px; color: var(--muted); font-size: 14px; max-width: 24ch; }
+.gh-sub { font-size: clamp(20px, 2.2vw, 24px); margin: 0 0 16px; display: flex; justify-content: space-between; align-items: baseline; gap: 8px 16px; flex-wrap: wrap; }
+.gh-sub small { font-family: var(--mono); font-size: 12px; font-weight: 400; color: var(--muted); }
+.pr-list { display: grid; border-top: 1px solid var(--line); margin-bottom: clamp(44px, 6vw, 72px); }
+.pr-list a { display: grid; grid-template-columns: 230px minmax(0, 1fr) auto; gap: 6px 24px; align-items: baseline; padding: 16px 0; border-bottom: 1px solid var(--line); transition: background 0.2s, padding 0.2s var(--ease); }
+.pr-list a:hover { background: var(--surface); padding-inline: 14px; }
+.pr-repo { font-family: var(--mono); font-size: 12.5px; color: var(--ink-2); overflow-wrap: anywhere; }
+.pr-repo em { font-style: normal; color: var(--muted); margin-left: 6px; white-space: nowrap; }
+.pr-title { font-size: 16px; }
+.pr-title small { display: block; margin-top: 4px; font-family: var(--mono); font-size: 11.5px; color: var(--muted); }
+.pr-state { font-family: var(--mono); font-size: 11.5px; padding: 3px 10px; border-radius: 999px; border: 1px solid currentColor; white-space: nowrap; }
+.pr-state.merged { color: var(--accent); background: var(--accent-soft); }
+.pr-state.open { color: var(--ok); background: var(--ok-soft); }
+.repo-grid.compact { grid-template-columns: repeat(3, minmax(0, 1fr)); padding-block: 0; }
+.repo-grid.three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+@media (max-width: 960px) {
+  .gh-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .gh-stats li:nth-child(3) { padding-left: 0; border-left: 0; }
+  .gh-stats li:nth-child(n + 3) { margin-top: 22px; border-top: 1px solid var(--line); }
+  .repo-grid.compact, .repo-grid.three { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 760px) {
+  .pr-list a { grid-template-columns: minmax(0, 1fr) auto; }
+  .pr-title { grid-column: 1 / -1; grid-row: 2; }
+  .repo-grid.compact, .repo-grid.three { grid-template-columns: 1fr; }
+}
+.entry-main code { font-family: var(--mono); font-size: 0.86em; padding: 1px 5px; border-radius: 5px; background: var(--surface-2); border: 1px solid var(--line); }

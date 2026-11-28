@@ -48,7 +48,7 @@
       <div class="wrap">
         <span class="eyebrow">About</span>
         <h1>Vivek Chaudhari. <span>Engineer and founder.</span></h1>
-        <p>Based in San Francisco. M.S. Computer Science student at Northeastern University (Khoury College), most recently on the founding team at Context Labs, and founder of Quantum AI Solutions.</p>
+        <p>Based in Boston. M.S. Computer Science student at Northeastern University (Khoury College), graduating in 2028. Most recently on the founding team at Context Labs, and founder of Quantum AI Solutions, an applied-AI studio that builds LLM systems, agents, and voice AI for businesses.</p>
       </div>
     </section>
     <section class="section">
@@ -58,15 +58,22 @@
             <span aria-hidden="true">VC</span>
             <img src="../images/vivek.jpg" alt="Portrait of Vivek Chaudhari" width="480" height="600">
           </div>
-          <figcaption>Vivek Chaudhari · San Francisco</figcaption>
+          <figcaption>Vivek Chaudhari · Boston</figcaption>
         </figure>
         <div class="prose">
           <section>
             <span class="eyebrow">What I work on</span>
             <h2 style="margin-top:16px">Where AI capability meets real systems.</h2>
             <p>I work on the parts of AI that decide whether a model is useful in practice: inference performance, RL post-training, and the agent infrastructure that ships to enterprise customers.</p>
-            <p>On the inference side, that means building a paged KV cache and a continuous batching scheduler from scratch to understand where throughput actually comes from. On the training side, it means implementing GRPO by hand and reading training dynamics closely enough to catch reward hacking. On the product side, it means sitting with enterprise customers, turning their scattered tools into permission-aware context, and getting agents to production in weeks.</p>
+            <p>On the inference side, that means building a paged KV cache, a continuous batching scheduler, and a CUDA paged-attention kernel from scratch, then checking the output token for token against HuggingFace before trusting any of it. On the training side, it means implementing GRPO by hand and running it until it moves a real number: +4.4 points of GSM8K pass@1 on the full test set, with the raw logs committed. On the product side, it means sitting with enterprise customers, turning their scattered tools into permission-aware context, and getting agents to production in weeks.</p>
             <p style="margin-top:28px"><a class="link" href="work.html">See the work <span aria-hidden="true">↗</span></a></p>
+          </section>
+          <section>
+            <span class="eyebrow">Research and open source</span>
+            <h2 style="margin-top:16px">Measure first, then believe it.</h2>
+            <p>My current research asks questions that have easy, wrong answers. Can a 1.5B model learn from reward alone when to trust its notes? Does cleaning robot data beat a random subset of the same size? Which manipulation failures can more data actually fix? Each project is pre-registered with paired statistics, and each repository says "not run" until a real run fills it in.</p>
+            <p>I also send fixes upstream: merged pull requests in claude-seo and nuphos, and more in review at Hugging Face LeRobot and Y Combinator's qm.</p>
+            <p style="margin-top:28px"><a class="link" href="https://github.com/Vivek-Chaudhari30" rel="noopener">See it on GitHub <span aria-hidden="true">↗</span></a></p>
           </section>
           <section>
             <span class="eyebrow">Building a company</span>
@@ -79,6 +86,7 @@
             <h2 style="margin-top:16px">Capability and safety, together.</h2>
             <p>My long-term goal is to work at a frontier AI lab, at the intersection of capability and safety. The systems I have built so far point the same way: making models stronger is only half the job, and the other half is making their behavior measurable, auditable, and controllable.</p>
             <p>Golden-dataset eval gates, human-in-the-loop guardrails, auditable execution traces, and watching for reward hacking are the habits I want to bring to that work.</p>
+            <p>Right now I'm looking for Summer 2027 internships in ML and LLM engineering, in the Bay Area or remote.</p>
           </section>
         </div>
       </div>

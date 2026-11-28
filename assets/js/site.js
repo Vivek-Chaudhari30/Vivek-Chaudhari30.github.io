@@ -171,8 +171,8 @@
           note: "On the very next decode step the scheduler admits R3 into the freed blocks while R2 keeps generating." },
       },
       {
-        label: "Measured results",
-        detail: "Benchmarked against HuggingFace generate().",
+        label: "Verified results",
+        detail: "Checked token for token against HuggingFace on a Tesla T4.",
         state: { req: { R1: "done", R2: "running", R3: "running" }, pool: { 0: ["r2", 1], 1: ["r3"], 2: ["r3"], 3: ["r2"], 4: ["r2"], 5: ["r2"], 6: ["r3"] }, tables: { R1: "gone", R2: ["0*", 3, 4, 5], R3: [1, 2, 6] }, note: "" },
       },
     ],
@@ -262,7 +262,7 @@
     { ans: "13", ok: 0, fmt: 0 },
   ];
   const W_OK = 1.0;
-  const W_FMT = 0.2;
+  const W_FMT = 0.1;
   const rewards = GR_SAMPLES.map((s) => s.ok * W_OK + s.fmt * W_FMT);
   const mean = rewards.reduce((a, b) => a + b, 0) / rewards.length;
   const std = Math.sqrt(rewards.reduce((a, r) => a + (r - mean) ** 2, 0) / rewards.length);
@@ -278,14 +278,14 @@
       { label: "Sample a group of 8", detail: "The current policy writes 8 independent solutions.", state: { rows: 8, side: "setup",
         note: "The policy samples a group of 8 completions for the same prompt. Some reach 17, some don't." } },
       { label: "Score each completion", detail: "Reward = correctness + format shaping.", state: { rows: 8, score: true, side: "reward",
-        note: "Each completion gets a composite reward: 1.0 for the correct final answer, plus 0.2 for following the answer format." } },
+        note: "Each completion gets a composite reward: 1.0 for the correct final answer, plus 0.1 for putting it in the #### or \\boxed{} format." } },
       { label: "Group-relative advantage", detail: "Normalize by the group's mean and std. No critic.", state: { rows: 8, score: true, adv: true, side: "norm",
         note: "Advantages are relative to the group: above-mean completions get positive credit, below-mean ones negative." } },
       { label: "Policy update with KL", detail: "Push toward above-mean answers, stay near the reference.", state: { rows: 8, score: true, adv: true, side: "update",
         note: "The gradient step raises the likelihood of positive-advantage completions, with a KL penalty keeping the policy close to the reference model." } },
       { label: "Loop", detail: "Next batch of prompts, same recipe.", state: { rows: 8, score: true, adv: true, side: "loop",
-        note: "Repeat over the training set. Smoke-test and overfit presets gate every run, and reward curves are watched for reward hacking." } },
-      { label: "Measured result", detail: "Pass@1 on 500 held-out GSM8K problems.", state: { rows: 8, score: true, adv: true, side: "loop", note: "" } },
+        note: "Repeat for 200 steps. An overfit sanity check gates the real run, and the reward and KL curves are watched for reward hacking." } },
+      { label: "Measured result", detail: "Greedy pass@1 on the full GSM8K test set (1,319 problems).", state: { rows: 8, score: true, adv: true, side: "loop", note: "" } },
     ],
     build(stage) {
       const ui = h(`<div class="gr">
@@ -301,7 +301,7 @@
             ${GR_SAMPLES.map((s, i) => `<div class="gr-row body off" data-r="${i}">
               <span>o${i + 1}</span><span>${s.ans}</span>
               <span class="c" data-score>${s.ok ? '<span class="pill ok">1.0</span>' : '<span class="pill bad">0</span>'}</span>
-              <span class="c" data-score>${s.fmt ? '<span class="pill ok">0.2</span>' : '<span class="pill">0</span>'}</span>
+              <span class="c" data-score>${s.fmt ? '<span class="pill ok">0.1</span>' : '<span class="pill">0</span>'}</span>
               <span class="c" data-score>${rewards[i].toFixed(1)}</span>
               <span class="adv"><i class="${advs[i] >= 0 ? "pos" : "neg"}"></i><em></em></span>
             </div>`).join("")}
@@ -315,13 +315,13 @@
     sides: {
       setup: `<div class="panel-h">Setup</div><div class="gr-stats">
         <div class="kv"><span>policy</span><b>Qwen2.5-0.5B-Instruct</b></div>
-        <div class="kv"><span>reference</span><b>frozen copy</b></div>
+        <div class="kv"><span>reference</span><b>adapter off</b></div>
         <div class="kv"><span>group G</span><b>8</b></div>
         <div class="kv"><span>adapter</span><b>LoRA</b></div></div>`,
       reward: `<div class="panel-h">Reward</div><div class="gr-stats">
         <p class="eq">r<sub>i</sub> = r<sub>correct</sub> + r<sub>format</sub></p>
         <div class="kv"><span>correct</span><b>1.0</b></div>
-        <div class="kv"><span>format</span><b>0.2</b></div>
+        <div class="kv"><span>format</span><b>0.1</b></div>
         <p class="eq">Deterministic checks. Nothing to learn, nothing to fool except the format.</p></div>`,
       norm: `<div class="panel-h">Normalize</div><div class="gr-stats">
         <div class="kv"><span>mean μ</span><b>${mean.toFixed(3)}</b></div>
@@ -335,8 +335,8 @@
         <div><div class="meter-row">KL to reference (kept small)</div><div class="meter"><i data-w="18"></i></div></div></div>`,
       loop: `<div class="panel-h">Loop</div><div class="gr-stats">
         <p class="gr-loop spin"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M13 8a5 5 0 1 1-1.5-3.6M13 2.5v2.5h-2.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>next prompt batch</p>
-        <div class="kv"><span>guard</span><b>smoke test</b></div>
-        <div class="kv"><span>guard</span><b>overfit preset</b></div>
+        <div class="kv"><span>tests</span><b>53 unit tests</b></div>
+        <div class="kv"><span>guard</span><b>overfit check</b></div>
         <div class="kv"><span>watch</span><b>reward hacking</b></div></div>`,
     },
     render(stage, s) {

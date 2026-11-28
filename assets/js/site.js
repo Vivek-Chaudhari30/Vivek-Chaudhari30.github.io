@@ -19,6 +19,34 @@
     document.addEventListener("keydown", (e) => { if (e.key === "Escape") setOpen(false); });
   }
 
+  /* ---------- Light / dark theme ----------
+     No saved choice: follow the system setting. A click saves an explicit
+     "light" or "dark" in localStorage; the inline <head> script applies it
+     before first paint so there is no flash. */
+  const root = document.documentElement;
+  const systemDark = window.matchMedia("(prefers-color-scheme: dark)");
+  const themeColors = { light: "#f5f4f0", dark: "#0d0d0f" };
+  const currentTheme = () => root.dataset.theme || (systemDark.matches ? "dark" : "light");
+  const syncTheme = () => {
+    const theme = currentTheme();
+    const next = theme === "dark" ? "light" : "dark";
+    document.querySelectorAll(".theme-toggle").forEach((b) => {
+      b.setAttribute("aria-label", `Switch to ${next} mode`);
+      b.title = `Switch to ${next} mode`;
+    });
+    if (root.dataset.theme) {
+      document.querySelectorAll('meta[name="theme-color"]').forEach((m) => m.setAttribute("content", themeColors[theme]));
+    }
+  };
+  document.querySelectorAll(".theme-toggle").forEach((b) => b.addEventListener("click", () => {
+    const next = currentTheme() === "dark" ? "light" : "dark";
+    root.dataset.theme = next;
+    try { localStorage.setItem("theme", next); } catch (e) { /* storage blocked: still switch for this page */ }
+    syncTheme();
+  }));
+  systemDark.addEventListener?.("change", syncTheme);
+  syncTheme();
+
   /* ---------- Headshot fallback ----------
      The initials sit behind the photo. If the photo is missing, drop the <img>
      so the initials show instead of a broken image. */

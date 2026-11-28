@@ -14,8 +14,8 @@ html/work.html          Experience and projects in detail (anchors: #context-lab
 html/skills.html        Skills grouped by area
 html/about.html         About
 html/contact.html       Contact
-assets/css/site.css     All styles (light and dark via prefers-color-scheme)
-assets/js/site.js       Mobile nav, reveal on scroll, headshot fallback, step-through demo engine
+assets/css/site.css     All styles (light and dark: follows the system, overridden by the header toggle)
+assets/js/site.js       Theme toggle (saved in localStorage), mobile nav, reveal on scroll, headshot fallback, step-through demo engine
 assets/icons/           Skill icons from Simple Icons (CC0), rendered as monochrome masks
 images/                 VC monogram, favicon, Open Graph image, touch icon
 ```

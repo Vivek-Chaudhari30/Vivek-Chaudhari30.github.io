@@ -1,8 +1,8 @@
-# vivek-chaudhari30.github.io · `minimal` branch
+# vivek-chaudhari30.github.io
 
-An alternative, text-first version of the portfolio: one serif column, a first-person bio, and date lists. The original design stays on `main`, which is what GitHub Pages serves at https://vivek-chaudhari30.github.io.
+Personal portfolio of Vivek Chaudhari, live at **https://vivek-chaudhari30.github.io**. A text-first design: one serif column, a first-person bio, and date lists. Plain HTML and CSS, no build step; GitHub Pages serves `main` from the repo root.
 
-To preview it, check out this branch and run the local server below.
+The previous, card-and-demo design lives in git history at commit `3492c8f`.
 
 ## Structure
 
@@ -12,15 +12,12 @@ projects.html       Research, systems, hackathons, and more builds, newest first
 experience.html     Work, education, skills
 open-source.html    Pull requests to other projects (snapshot as of Nov 2026)
 style.css           All styles; light and dark follow the system, overridden by the header toggle
-theme.js            Light/dark toggle, remembered in localStorage (same key as main)
+theme.js            Light/dark toggle, remembered in localStorage
 images/             Portrait, favicon, Open Graph image
+html/*.html         Redirects from the old design's URLs (work, skills, about, contact)
 ```
 
 All links are relative, so the pages work from any host or subfolder.
-
-## Make this the live site
-
-Merge `minimal` into `main`, or point GitHub Pages at this branch (Settings → Pages → Branch).
 
 ## Run locally
 

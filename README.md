@@ -2,7 +2,7 @@
 
 An alternative, text-first version of the portfolio: one serif column, a first-person bio, and date lists. The original design stays on `main`, which is what GitHub Pages serves at https://vivek-chaudhari30.github.io.
 
-Live preview of this branch: https://raw.githack.com/Vivek-Chaudhari30/Vivek-Chaudhari30.github.io/minimal/index.html
+To preview it, check out this branch and run the local server below.
 
 ## Structure
 
